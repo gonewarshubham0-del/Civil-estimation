@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SiteSense — Plot Flood-Risk & Soil-Fill Estimator with live elevation cross-section diagram, broker white-label branding, and printable PDF certificates." />
+  <title>SiteSense — Plot Flood-Risk &amp; Soil-Fill Estimator</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#781F00',
+            'on-primary': '#FFFFFF',
+            'primary-container': '#9A3412',
+            'on-primary-container': '#FFBDA9',
+            secondary: '#006A63',
+            'on-secondary': '#FFFFFF',
+            'secondary-container': '#99EFE5',
+            'on-secondary-container': '#006F67',
+            tertiary: '#004172',
+            error: '#BA1A1A',
+            'error-container': '#FFDAD6',
+            'on-error-container': '#93000A',
+            'warning-container': '#FEF3C7',
+            'on-warning-container': '#78350F',
+            'success-container': '#DCFCE7',
+            'on-success-container': '#14532D',
+            surface: '#FBF9F6',
+            'on-surface': '#1B1C1A',
+            'surface-container-lowest': '#FFFFFF',
+            'surface-container-low': '#F5F3F0',
+            'surface-container': '#EFEEEB',
+            'surface-container-high': '#EAE8E5',
+            'surface-variant': '#FCDCD3',
+            'on-surface-variant': '#57423C',
+            outline: '#8B716A',
+            'outline-variant': '#DEC0B7',
+            // Dark tokens
+            'd-surface': '#131412',
+            'd-on-surface': '#E4E2DF',
+            'd-primary': '#FFB59F',
+            'd-on-primary': '#5F1600',
+            'd-secondary': '#80D5CB',
+            'd-on-secondary': '#003733',
+            'd-card': '#1B1C1A',
+            'd-card-low': '#232422',
+            'd-variant': '#3E2922',
+            'd-muted': '#DEC0B7',
+            'd-outline': '#57423C',
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+            sans: ['"Instrument Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"Space Mono"', 'ui-monospace', 'monospace'],
+          },
+          borderRadius: {
+            card: '20px',
+            inner: '12px',
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Space+Grotesk:wght@600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 20px;
+      line-height: 1;
+      display: inline-block;
+      vertical-align: middle;
+      user-select: none;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .topo-bg {
+      background-image:
+        radial-gradient(ellipse 80% 50% at 20% 20%, rgba(222, 192, 183, 0.28) 0%, transparent 65%),
+        repeating-radial-gradient(circle at 80% 30%, transparent 0, transparent 14px, rgba(222, 192, 183, 0.22) 15px, transparent 16px);
+    }
+    .dark .topo-bg {
+      background-image:
+        radial-gradient(ellipse 80% 50% at 20% 20%, rgba(255, 181, 159, 0.08) 0%, transparent 65%),
+        repeating-radial-gradient(circle at 80% 30%, transparent 0, transparent 14px, rgba(222, 192, 183, 0.06) 15px, transparent 16px);
+    }
+    @media print {
+      .no-print { display: none !important; }
+      html, body {
+        background: #FFFFFF !important;
+        color: #1B1C1A !important;
+      }
+      .print-root {
+        display: block !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      .print-certificate {
+        border: 1px solid #DEC0B7 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface dark:bg-d-surface dark:text-d-on-surface font-sans antialiased transition-colors duration-200">
+  <div class="min-h-screen flex flex-col pb-24">
+    <!-- Header -->
+    <header class="topo-bg w-full border-b border-outline-variant/40 dark:border-d-outline/60 no-print">
+      <div class="max-w-xl lg:max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-inner bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-2xl" aria-hidden="true">landscape</span>
+          </div>
+          <div>
+            <h1 class="font-display text-2xl font-bold tracking-tight leading-tight">SiteSense</h1>
+            <p class="text-xs text-on-surface-variant dark:text-d-muted">Plot Flood-Risk &amp; Soil-Fill Estimator</p>
+          </div>
+        </div>
+        <button id="settings-toggle" type="button" aria-expanded="false" aria-controls="settings-drawer"
+          class="w-12 h-12 rounded-inner bg-surface-container dark:bg-d-card-low text-on-surface dark:text-d-on-surface flex items-center justify-center hover:bg-surface-container-high dark:hover:bg-d-outline/40 focus:outline-none focus:ring-2 focus:ring-primary transition">
+          <span class="material-symbols-outlined" aria-hidden="true">tune</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Adaptive Container -->
+    <main class="print-root flex-1 w-full max-w-xl lg:max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col gap-5">
+      <!-- Collapsible Settings Drawer -->
+      <section id="settings-drawer" hidden class="no-print rounded-card bg-surface-container-low dark:bg-d-card border border-outline-variant/50 dark:border-d-outline p-4 sm:p-5 flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm font-semibold">Display &amp; Advisory Settings</h2>
+          <span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container text-[11px] font-semibold tracking-wider uppercase">Offline Rules</span>
+        </div>
+        <div class="rounded-inner bg-surface-container-lowest dark:bg-d-card-low border border-outline-variant/40 dark:border-d-outline p-3 flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-secondary dark:text-d-secondary text-[18px] mt-0.5" aria-hidden="true">info</span>
+          <div>
+            <p class="text-sm font-semibold">Rule-Based Engineering Checklist</p>
+            <p class="text-xs text-on-surface-variant dark:text-d-muted mt-0.5">Built-in civil engineering rules power all site advisories instantly offline with no API key required.</p>
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-on-surface-variant dark:text-d-muted uppercase tracking-wider mr-1">Appearance</span>
+            <button data-theme="light" class="theme-btn px-3.5 py-2 rounded-inner text-xs font-semibold border border-outline-variant/60 dark:border-d-outline transition">Light</button>
+            <button data-theme="dark" class="theme-btn px-3.5 py-2 rounded-inner text-xs font-semibold border border-outline-variant/60 dark:border-d-outline transition">Dark</button>
+            <button data-theme="system" class="theme-btn px-3.5 py-2 rounded-inner text-xs font-semibold border border-outline-variant/60 dark:border-d-outline transition">System</button>
+          </div>
+          <button id="reset-sample-btn" type="button" class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary dark:text-d-primary hover:underline py-2 px-2">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">restart_alt</span>
+            Reset Sample Plot (60 × 40 ft)
+          </button>
+        </div>
+      </section>
+
+      <!-- Responsive Grid: 1-col mobile, 2-col desktop -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Left Pane: White-Label + Form -->
+        <div class="lg:col-span-5 flex flex-col gap-5 no-print">
+          <!-- Broker White-Label Card -->
+          <section class="rounded-card bg-surface-container-lowest dark:bg-d-card border border-outline-variant/50 dark:border-d-outline p-4 sm:p-5 flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-4 cursor-pointer" id="wl-row">
+              <div>
+                <h2 class="text-base font-semibold">Broker White-Label Mode</h2>
+                <p class="text-xs text-on-surface-variant dark:text-d-muted mt-0.5">Brand the top of the report with your real estate firm &amp; phone.</p>
+              </div>
+              <button id="wl-toggle" type="button" role="switch" aria-checked="false"
+                class="relative inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-surface-container-high dark:bg-d-outline transition focus:outline-none focus:ring-2 focus:ring-primary">
+                <span id="wl-thumb" class="inline-block h-5 w-5 transform rounded-full bg-white shadow transition translate-x-1"></span>
+              </button>
+            </div>
+            <div id="wl-fields" hidden class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <label class="flex flex-col gap-1">
+                <span class="text-sm font-semibold">Agency / Firm Name</span>
+                <input id="firm-input" type="text" value="Deccan Infra &amp; Estates" placeholder="e.g. Sahyadri Realty"
+                  class="rounded-inner border border-outline-variant dark:border-d-outline bg-surface-container-low dark:bg-d-card-low px-3 py-2.5 text-sm focus:border-primary focus:ring-primary" />
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="text-sm font-semibold">Phone Number</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined absolute left-3 text-on-surface-variant dark:text-d-muted text-[18px]" aria-hidden="true">call</span>
+                  <input id="phone-input" type="tel" value="+91 98230 41120" placeholder="+91 98XXX XXXXX"
+                    class="w-full rounded-inner border border-outline-variant dark:border-d-outline bg-surface-container-low dark:bg-d-card-low pl-9 pr-3 py-2.5 font-mono text-xs focus:border-primary focus:ring-primary" />
+                </div>
+              </label>
+            </div>
+          </section>
+
+          <!-- Plot Survey Parameters Card -->
+          <section class="rounded-card bg-surface-container-lowest dark:bg-d-card border border-outline-variant/50 dark:border-d-outline p-4 sm:p-5 flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-display text-lg font-semibold">Plot Survey Parameters</h2>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant dark:text-d-muted">Field Inputs</span>
+            </div>
+            <form id="survey-form" novalidate class="flex flex-col gap-3.5">
+              <div class="grid grid-cols-2 gap-3">
+                <label class="flex flex-col gap-1">
+                  <span class="text-sm font-semibold">Length (ft)</span>
+                  <input id="length-input" type="number" min="0.5" step="0.5" value="60"
+                    class="rounded-inner border border-outline-variant dark:border-d-outline bg-surface-container-low dark:bg-d-card-low px-3 py-2.5 font-mono text-[15px] font-bold tabular-nums focus:border-primary focus:ring-primary" />
+                  <span id="err-length" hidden class="text-xs text-error">Enter a value &gt; 0</span>
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="text-sm font-semibold">Width (ft)</span>
+                  <input id="width-input" type="number" min="0.5" step="0.5" value="40"
+                    class="rounded-inner border border-outline-variant dark:border-d-outline bg-surface-container-low dark:bg-d-card-low px-3 py-2.5 font-mono text-[15px] font-bold tabular-nums focus:border-primary focus:ring-primary" />
+                  <span id="err-width" hidden class="text-xs text-error">Enter a value &gt; 0</span>
+                </label>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <label class="flex flex-col gap-1">
+                  <span class="text-sm font-semibold">Depth Below Road (ft)</span>
+                  <input id="depth-input" type="number" min="0" step="0.1" value="2.5"
+                    class="rounded-inner border border-outline-variant dark:border-d-outline bg-surface-container-low dark:bg-d-card-low px-3 py-2.5 font-mono text-[15px] font-bold tabular-nums focus:border-primary focus:ring-primary" />
+                  <span id="err-depth" hidden class="text-xs text-error">Enter 0 or more</span>
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="text-sm font-semibold">Murum Rate (₹/Brass)</span>
+                  <div class="relative flex items-center">
+                    <span class="material-symbols-outlined absolute left-2.5 text-on-surface-variant dark:text-d-muted text-[18px]" aria-hidden="true">currency_rupee</span>
+                    <input id="rate-input" type="number" min="0" step="50" value="4500"
+                      class="w-full rounded-inner border border-outline-variant dark:border-d-outline bg-surface-container-low dark:bg-d-card-low pl-8 pr-3 py-2.5 font-mono text-[15px] font-bold tabular-nums focus:border-primary focus:ring-primary" />
+                  </div>
+                  <span id="err-rate" hidden class="text-xs text-error">Enter 0 or more</span>
+                </label>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="flex flex-col gap-1">
+                  <span class="text-sm font-semibold">Existing Soil Type</span>
+                  <select id="soil-select"
+                    class="rounded-inner border border-outline-variant dark:border-d-outline bg-surface-container-low dark:bg-d-card-low px-3 py-2.5 text-sm focus:border-primary focus:ring-primary">
+                    <option value="Black Cotton Soil" selected>Black Cotton Soil</option>
+                    <option value="Red Laterite / Murum">Red Laterite / Murum</option>
+                    <option value="Sandy / Alluvial Loam">Sandy / Alluvial Loam</option>
+                    <option value="Rocky / Hard Strata">Rocky / Hard Strata</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="text-sm font-semibold">Nearby Drain / Nala</span>
+                  <select id="drain-select"
+                    class="rounded-inner border border-outline-variant dark:border-d-outline bg-surface-container-low dark:bg-d-card-low px-3 py-2.5 text-sm focus:border-primary focus:ring-primary">
+                    <option value="Within 50m">Within 50m</option>
+                    <option value="Within 200m" selected>Within 200m</option>
+                    <option value="None">None</option>
+                  </select>
+                </label>
+              </div>
+              <button type="submit"
+                class="w-full h-[52px] rounded-inner bg-primary hover:bg-primary-container text-on-primary font-semibold text-sm inline-flex items-center justify-center gap-2 transition active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+                <span class="material-symbols-outlined" aria-hidden="true">analytics</span>
+                Generate Plot Readiness Report
+              </button>
+            </form>
+          </section>
+        </div>
+
+        <!-- Right Pane: Printable Report & Certificate -->
+        <article id="report-card" class="lg:col-span-7 print-certificate rounded-card bg-surface-container-lowest dark:bg-d-card border border-outline-variant/50 dark:border-d-outline p-4 sm:p-6 flex flex-col gap-4">
+          <!-- White-Label Agency Banner -->
+          <div id="wl-banner" hidden class="rounded-inner bg-surface-container-low dark:bg-d-card-low px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-semibold tracking-wider uppercase text-primary dark:text-d-primary">Prepared By</p>
+              <p id="banner-firm" class="font-display text-lg font-semibold leading-snug">Deccan Infra &amp; Estates</p>
+            </div>
+            <div class="inline-flex items-center gap-1.5 text-on-surface-variant dark:text-d-muted">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">call</span>
+              <span id="banner-phone" class="font-mono text-xs text-on-surface dark:text-d-on-surface tabular-nums">+91 98230 41120</span>
+            </div>
+          </div>
+
+          <!-- Header + Risk Pill -->
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h2 class="font-display text-2xl font-bold tracking-tight leading-tight">Plot Readiness Report</h2>
+              <p id="report-meta" class="text-xs text-on-surface-variant dark:text-d-muted mt-1">60 × 40 ft · Black Cotton Soil · Drain Within 200m</p>
+            </div>
+            <span id="risk-badge" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-semibold uppercase tracking-wide shrink-0 bg-error-container text-on-error-container">
+              <span id="risk-icon" class="material-symbols-outlined text-[14px]" aria-hidden="true">warning</span>
+              <span id="risk-label">HIGH RISK</span>
+            </span>
+          </div>
+
+          <!-- Risk Rationale Banner -->
+          <div id="risk-banner" class="rounded-inner p-3 flex items-start gap-2.5 bg-error-container text-on-error-container">
+            <span id="risk-banner-icon" class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">flood</span>
+            <p id="risk-reason" class="text-sm leading-relaxed"></p>
+          </div>
+
+          <!-- Live SVG Elevation Cross-Section Diagram -->
+          <div class="rounded-inner bg-surface-container-low dark:bg-d-card-low p-3 flex flex-col gap-2">
+            <div class="flex items-center justify-between text-[11px] text-on-surface-variant dark:text-d-muted">
+              <span class="font-semibold uppercase tracking-wider">Elevation Cross-Section</span>
+              <span>Not to scale</span>
+            </div>
+            <svg id="cross-section-svg" viewBox="0 0 560 120" class="w-full h-28 rounded-lg overflow-hidden" role="img" aria-label="Plot elevation cross-section diagram">
+              <defs>
+                <pattern id="murum-hatch" width="12" height="12" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                  <line x1="0" y1="0" x2="0" y2="12" stroke="#781F00" stroke-opacity="0.45" stroke-width="2" />
+                </pattern>
+              </defs>
+              <rect x="0" y="0" width="560" height="120" fill="#FFFFFF" fill-opacity="0.55" />
+              <rect id="svg-soil" x="0" y="68" width="560" height="52" fill="#4A433F" />
+              <rect id="svg-fill" x="140" y="26" width="298" height="42" fill="#D97757" fill-opacity="0.34" />
+              <rect id="svg-fill-hatch" x="140" y="26" width="298" height="42" fill="url(#murum-hatch)" />
+              <line id="svg-containment" x1="438" y1="26" x2="438" y2="68" stroke="#781F00" stroke-width="2" />
+              <!-- Road slab -->
+              <rect x="0" y="26" width="140" height="18" fill="#454644" />
+              <rect id="svg-road-subbase" x="0" y="44" width="140" height="24" fill="#454644" fill-opacity="0.55" />
+              <line x1="12" y1="35" x2="126" y2="35" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="2" stroke-dasharray="10 8" />
+              <!-- Drain channel -->
+              <polygon id="svg-drain" points="452,68 462,90 538,90 548,68" fill="#0284C7" fill-opacity="0.88" />
+              <!-- Road datum dashed line -->
+              <line x1="140" y1="26" x2="560" y2="26" stroke="#781F00" stroke-width="1.6" stroke-dasharray="8 6" />
+              <!-- Dimension marker -->
+              <g id="svg-arrow">
+                <line id="svg-arrow-line" x1="289" y1="28" x2="289" y2="66" stroke="#1B1C1A" stroke-width="1.6" />
+                <line id="svg-arrow-top" x1="282" y1="28" x2="296" y2="28" stroke="#1B1C1A" stroke-width="1.6" />
+                <line id="svg-arrow-bot" x1="282" y1="66" x2="296" y2="66" stroke="#1B1C1A" stroke-width="1.6" />
+              </g>
+            </svg>
+            <div class="flex items-center justify-between font-mono text-[11px] font-bold">
+              <span class="text-on-surface-variant dark:text-d-muted">ROAD CROWN</span>
+              <span id="legend-fill" class="text-primary dark:text-d-primary">FILL: 2.5 ft</span>
+              <span id="legend-drain" class="text-tertiary dark:text-sky-300">DRAIN WITHIN 200M</span>
+            </div>
+          </div>
+
+          <!-- Estimated Cost Hero Tile -->
+          <div class="rounded-inner bg-surface-variant dark:bg-d-variant p-4 flex flex-col gap-1">
+            <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider">
+              <span class="text-on-surface-variant dark:text-d-muted">Estimated Earthwork Cost</span>
+              <span class="text-primary dark:text-d-primary">±10% Range</span>
+            </div>
+            <p id="cost-main" class="font-mono text-3xl font-bold text-primary dark:text-d-primary tabular-nums">₹3,10,500</p>
+            <p id="cost-range" class="font-mono text-xs text-on-surface-variant dark:text-d-muted tabular-nums">Range: ₹2,79,450 – ₹3,41,550 (@ ₹4,500/Brass)</p>
+          </div>
+
+          <!-- Engineering Metrics 2x2 Grid -->
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-inner bg-surface-container-low dark:bg-d-card-low p-3 flex flex-col gap-1">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant dark:text-d-muted">Plot Area</span>
+              <span id="metric-area" class="font-mono text-[15px] font-bold tabular-nums">2,400 sq.ft</span>
+            </div>
+            <div class="rounded-inner bg-surface-container-low dark:bg-d-card-low p-3 flex flex-col gap-1">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant dark:text-d-muted">Loose Volume</span>
+              <span id="metric-loose" class="font-mono text-[15px] font-bold tabular-nums">6,000 cu.ft</span>
+            </div>
+            <div class="rounded-inner bg-surface-container-low dark:bg-d-card-low p-3 flex flex-col gap-1">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant dark:text-d-muted">Compacted (+15%)</span>
+              <span id="metric-compacted" class="font-mono text-[15px] font-bold tabular-nums">6,900 cu.ft</span>
+            </div>
+            <div class="rounded-inner bg-surface-container-low dark:bg-d-card-low p-3 flex flex-col gap-1">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant dark:text-d-muted">Required Fill</span>
+              <span id="metric-fill" class="font-mono text-[15px] font-bold text-secondary dark:text-d-secondary tabular-nums">69.00 Brass</span>
+              <span id="metric-cum" class="font-mono text-xs text-on-surface-variant dark:text-d-muted tabular-nums">195.39 m³</span>
+            </div>
+          </div>
+
+          <!-- Site Advisory Checklist -->
+          <section class="rounded-inner bg-surface-container-low dark:bg-d-card-low p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-secondary dark:text-d-secondary" aria-hidden="true">auto_awesome</span>
+                <h3 class="font-display text-base sm:text-lg font-semibold">Site Advisory &amp; Buyer Checklist</h3>
+              </div>
+              <span class="px-2 py-1 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-semibold uppercase tracking-wider shrink-0">Sample Rules</span>
+            </div>
+            <div class="rounded-lg bg-surface-container-lowest dark:bg-d-card border border-outline-variant/40 dark:border-d-outline px-3 py-2 flex items-center gap-2 text-xs text-on-surface-variant dark:text-d-muted">
+              <span class="material-symbols-outlined text-secondary dark:text-d-secondary text-[16px]" aria-hidden="true">info</span>
+              <span>Built-in civil engineering checklist shown — works fully offline with no account or API key needed.</span>
+            </div>
+            <ul id="advisory-list" class="flex flex-col gap-2.5"></ul>
+          </section>
+
+          <!-- Certificate Footer -->
+          <div class="pt-3 border-t border-outline-variant/50 dark:border-d-outline flex flex-col gap-2">
+            <div class="flex items-center justify-between font-mono text-[11px] text-on-surface-variant dark:text-d-muted">
+              <span id="ref-id">REF: SS-60x40-2400</span>
+              <span id="gen-date"></span>
+            </div>
+            <p class="text-[11px] italic text-on-surface-variant dark:text-d-muted">
+              Preliminary engineering estimate for planning purposes. Verify safe bearing capacity (SBC) and high flood level (HFL) with a licensed geotechnical engineer before construction.
+            </p>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <!-- Sticky Bottom Action Bar -->
+    <div class="no-print fixed bottom-0 inset-x-0 z-20 bg-surface-container-lowest/95 dark:bg-d-card/95 backdrop-blur border-t border-outline-variant/70 dark:border-d-outline px-4 py-3">
+      <div class="max-w-xl mx-auto flex items-center gap-2.5">
+        <button id="print-btn" type="button"
+          class="flex-1 h-[52px] rounded-inner bg-secondary hover:opacity-95 text-on-secondary font-semibold text-sm inline-flex items-center justify-center gap-2 transition active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-offset-2">
+          <span class="material-symbols-outlined" aria-hidden="true">print</span>
+          Print / Save PDF Certificate
+        </button>
+        <button id="share-btn" type="button" aria-label="Share or copy text summary"
+          class="w-[52px] h-[52px] rounded-inner border border-outline-variant dark:border-d-outline text-secondary dark:text-d-secondary flex items-center justify-center hover:bg-surface-container-low dark:hover:bg-d-card-low transition">
+          <span class="material-symbols-outlined" aria-hidden="true">share</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" hidden class="no-print fixed bottom-24 left-1/2 -translate-x-1/2 z-30 rounded-full bg-on-surface text-surface dark:bg-d-on-surface dark:text-d-surface px-4 py-2 text-xs font-semibold shadow-lg"></div>
+
+  <script>
+    (function () {
+      const $ = (id) => document.getElementById(id);
+      const formatINR = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
+      const formatNum = (n) => Math.round(n).toLocaleString('en-IN');
+      const formatDim = (n) => (n % 1 === 0 ? String(Math.round(n)) : n.toFixed(1));
+
+      const SOIL_COLORS = {
+        'Black Cotton Soil': '#4A433F',
+        'Red Laterite / Murum': '#B55D3C',
+        'Sandy / Alluvial Loam': '#C8A97E',
+        'Rocky / Hard Strata': '#7C8083'
+      };
+
+      let latestSummary = '';
+      let toastTimer;
+
+      function showToast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { el.hidden = true; }, 2200);
+      }
+
+      // Theme management
+      function applyTheme(mode) {
+        localStorage.setItem('sitesense-theme', mode);
+        const isDark = mode === 'dark' || (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', isDark);
+        document.querySelectorAll('.theme-btn').forEach((btn) => {
+          const active = btn.dataset.theme === mode;
+          btn.className = 'theme-btn px-3.5 py-2 rounded-inner text-xs font-semibold border transition ' + (
+            active
+              ? 'bg-primary text-on-primary border-primary'
+              : 'border-outline-variant/60 dark:border-d-outline hover:bg-surface-container dark:hover:bg-d-card-low'
+          );
+        });
+      }
+      document.querySelectorAll('.theme-btn').forEach((btn) => {
+        btn.addEventListener('click', () => applyTheme(btn.dataset.theme));
+      });
+      applyTheme(localStorage.getItem('sitesense-theme') || 'light');
+
+      // Settings drawer toggle
+      $('settings-toggle').addEventListener('click', () => {
+        const open = $('settings-drawer').hidden;
+        $('settings-drawer').hidden = !open;
+        $('settings-toggle').setAttribute('aria-expanded', String(open));
+      });
+
+      // White-label toggle
+      let wlEnabled = false;
+      function syncWhiteLabel() {
+        $('wl-fields').hidden = !wlEnabled;
+        $('wl-banner').hidden = !wlEnabled;
+        $('wl-toggle').setAttribute('aria-checked', String(wlEnabled));
+        $('wl-toggle').classList.toggle('bg-primary', wlEnabled);
+        $('wl-toggle').classList.toggle('bg-surface-container-high', !wlEnabled);
+        $('wl-thumb').classList.toggle('translate-x-6', wlEnabled);
+        $('wl-thumb').classList.toggle('translate-x-1', !wlEnabled);
+        $('banner-firm').textContent = $('firm-input').value.trim() || 'Authorized Real Estate Partner';
+        $('banner-phone').textContent = $('phone-input').value.trim() || 'Contact on file';
+        buildShareSummary();
+      }
+      $('wl-row').addEventListener('click', () => { wlEnabled = !wlEnabled; syncWhiteLabel(); });
+      $('firm-input').addEventListener('input', syncWhiteLabel);
+      $('phone-input').addEventListener('input', syncWhiteLabel);
+
+      function evaluateRisk(depth, drain, soil) {
+        const isHigh = depth > 2.0 || (depth >= 1.0 && drain === 'None') || (soil === 'Black Cotton Soil' && depth >= 1.0);
+        if (isHigh) {
+          const reasons = [];
+          if (depth > 2.0) reasons.push(`depth (${depth.toFixed(1)} ft) exceeds 2.0 ft below road level`);
+          if (depth >= 1.0 && drain === 'None') reasons.push('no nearby storm drain is available');
+          if (soil === 'Black Cotton Soil' && depth >= 1.0) reasons.push('expansive Black Cotton Soil retains moisture');
+          return {
+            level: 'HIGH RISK',
+            classes: 'bg-error-container text-on-error-container',
+            icon: 'warning',
+            bannerIcon: 'flood',
+            reason: `High flood & sub-grade risk: ${reasons.join(' and ')}.`
+          };
+        }
+        if (depth < 0.5 && drain === 'Within 50m') {
+          return {
+            level: 'LOW RISK',
+            classes: 'bg-success-container text-on-success-container',
+            icon: 'verified_user',
+            bannerIcon: 'water_drop',
+            reason: `Low flood risk: plot is near road grade (${depth.toFixed(1)} ft < 0.5 ft) with storm drainage within 50m.`
+          };
+        }
+        if (depth >= 0.5 && depth <= 2.0 && drain === 'Within 200m') {
+          return {
+            level: 'MEDIUM RISK',
+            classes: 'bg-warning-container text-on-warning-container',
+            icon: 'info',
+            bannerIcon: 'water',
+            reason: `Moderate flood risk: plot sits ${depth.toFixed(1)} ft below road level (0.5–2.0 ft) with drain outfall within 200m.`
+          };
+        }
+        return {
+          level: 'MEDIUM RISK',
+          classes: 'bg-warning-container text-on-warning-container',
+          icon: 'info',
+          bannerIcon: 'water',
+          reason: 'Moderate flood risk: verify local road-crown slope and storm-water outfall before raising plinth level.'
+        };
+      }
+
+      function buildChecklist(soil, depth, drain, brass) {
+        const list = [];
+        if (soil === 'Black Cotton Soil') list.push('Black Cotton Soil exhibits high shrink-swell behavior; budget for under-reamed piles or excavating footings to hard strata (minimum 1.5–2.0 m depth).');
+        else if (soil === 'Red Laterite / Murum') list.push('Red Laterite / Murum provides good natural bearing capacity; strip organic topsoil before placing compacted fill.');
+        else if (soil === 'Sandy / Alluvial Loam') list.push('Sandy / Alluvial Loam is prone to lateral washout during heavy rain; provide perimeter edge-curbing and verify SBC via soil test.');
+        else list.push('Rocky / Hard Strata offers high bearing strength; check for perched water pockets and plan rock-anchoring if blasting is restricted.');
+
+        if (depth > 2.0) list.push(`Depth (${depth.toFixed(1)} ft) exceeds 2.0 ft below road level—construct a reinforced masonry or RCC retaining toe-wall along the perimeter before dumping murum.`);
+        else if (depth >= 1.0) list.push(`At ${depth.toFixed(1)} ft below road level, raise plinth at least 1.5 ft above finished road crown to prevent monsoon backflow.`);
+        else list.push(`Minimal fill depth (${depth.toFixed(1)} ft) keeps earthwork economical; maintain a 1:50 surface slope toward the road side.`);
+
+        if (drain === 'None') list.push('No nearby drain reported—budget for an on-site soak pit, French drain, and rainwater harvesting trench to manage runoff.');
+        else list.push(`Verify natural storm-water outfall gradient toward the drain (${drain}) so monsoon runoff does not pond against your plinth.`);
+
+        list.push(`Order ${brass.toFixed(2)} Brass of clean murum and compact in 150 mm (6-inch) watered layers using a vibratory roller for uniform settlement.`);
+        return list;
+      }
+
+      function updateCrossSection(depth, soil, drain) {
+        const ratio = Math.min(1, Math.max(0.06, depth / 5.0));
+        const roadTop = 26;
+        const groundY = roadTop + ratio * 56;
+        const hasDrain = drain !== 'None';
+        const plotRight = hasDrain ? 438 : 560;
+        const fillWidth = plotRight - 140;
+
+        $('svg-soil').setAttribute('y', groundY);
+        $('svg-soil').setAttribute('height', Math.max(10, 120 - groundY));
+        $('svg-soil').setAttribute('fill', SOIL_COLORS[soil] || '#4A433F');
+
+        const showFill = depth > 0;
+        $('svg-fill').setAttribute('width', showFill ? fillWidth : 0);
+        $('svg-fill').setAttribute('height', Math.max(0, groundY - roadTop));
+        $('svg-fill-hatch').setAttribute('width', showFill ? fillWidth : 0);
+        $('svg-fill-hatch').setAttribute('height', Math.max(0, groundY - roadTop));
+        $('svg-containment').style.display = showFill ? '' : 'none';
+        $('svg-containment').setAttribute('x1', plotRight);
+        $('svg-containment').setAttribute('x2', plotRight);
+        $('svg-containment').setAttribute('y2', groundY);
+
+        $('svg-road-subbase').setAttribute('height', Math.max(0, groundY - 44));
+
+        $('svg-drain').style.display = hasDrain ? '' : 'none';
+        if (hasDrain) {
+          $('svg-drain').setAttribute('points', `452,${groundY} 462,${Math.min(116, groundY + 20)} 538,${Math.min(116, groundY + 20)} 548,${groundY}`);
+        }
+
+        const midX = 140 + fillWidth / 2;
+        $('svg-arrow').style.display = groundY - roadTop > 8 ? '' : 'none';
+        $('svg-arrow-line').setAttribute('x1', midX);
+        $('svg-arrow-line').setAttribute('x2', midX);
+        $('svg-arrow-line').setAttribute('y2', groundY - 2);
+        $('svg-arrow-top').setAttribute('x1', midX - 7);
+        $('svg-arrow-top').setAttribute('x2', midX + 7);
+        $('svg-arrow-bot').setAttribute('x1', midX - 7);
+        $('svg-arrow-bot').setAttribute('x2', midX + 7);
+        $('svg-arrow-bot').setAttribute('y1', groundY - 2);
+        $('svg-arrow-bot').setAttribute('y2', groundY - 2);
+
+        $('legend-fill').textContent = `FILL: ${depth.toFixed(1)} ft`;
+        $('legend-drain').textContent = hasDrain ? `DRAIN ${drain.toUpperCase()}` : 'NO DRAIN';
+        $('legend-drain').className = hasDrain ? 'text-tertiary dark:text-sky-300' : 'text-error';
+      }
+
+      let currentReport = {};
+      function buildShareSummary() {
+        const r = currentReport;
+        if (!r.area) return;
+        const lines = [];
+        if (wlEnabled) {
+          lines.push(`PREPARED BY: ${$('firm-input').value.trim() || 'Authorized Real Estate Partner'} (${$('phone-input').value.trim() || 'Contact on file'})`, '');
+        }
+        lines.push(
+          'SiteSense — Plot Readiness Report',
+          `Ref: ${r.refId} | ${r.dateLabel}`,
+          `Plot: ${formatDim(r.length)} × ${formatDim(r.width)} ft · ${r.soil} · Drain ${r.drain}`,
+          '',
+          `Flood Risk: ${r.risk.level}`,
+          r.risk.reason,
+          '',
+          `Estimated Earthwork Cost: ${formatINR(r.cost)}`,
+          `±10% Range: ${formatINR(r.costLow)} – ${formatINR(r.costHigh)} (@ ${formatINR(r.rate)}/Brass)`,
+          '',
+          `Plot Area: ${formatNum(r.area)} sq.ft`,
+          `Loose Volume: ${formatNum(r.loose)} cu.ft`,
+          `Compacted (+15%): ${formatNum(r.compacted)} cu.ft`,
+          `Required Fill: ${r.brass.toFixed(2)} Brass (${r.cum.toFixed(2)} m³)`,
+          '',
+          'Site Advisory & Buyer Checklist (Sample Rules):',
+          ...r.bullets.map((b) => `• ${b}`)
+        );
+        latestSummary = lines.join('\n');
+      }
+
+      function calculate(scrollOnMobile) {
+        const length = parseFloat($('length-input').value);
+        const width = parseFloat($('width-input').value);
+        const depth = parseFloat($('depth-input').value);
+        const rate = parseFloat($('rate-input').value);
+
+        const eL = isNaN(length) || length <= 0;
+        const eW = isNaN(width) || width <= 0;
+        const eD = isNaN(depth) || depth < 0;
+        const eR = isNaN(rate) || rate < 0;
+        $('err-length').hidden = !eL;
+        $('err-width').hidden = !eW;
+        $('err-depth').hidden = !eD;
+        $('err-rate').hidden = !eR;
+        if (eL || eW || eD || eR) return;
+
+        const soil = $('soil-select').value;
+        const drain = $('drain-select').value;
+
+        const area = length * width;
+        const loose = area * depth;
+        const compacted = loose * 1.15;
+        const brass = Math.round((compacted / 100) * 100) / 100;
+        const cum = compacted * 0.0283168;
+        const cost = brass * rate;
+        const costLow = cost * 0.9;
+        const costHigh = cost * 1.1;
+        const risk = evaluateRisk(depth, drain, soil);
+        const bullets = buildChecklist(soil, depth, drain, brass);
+        const refId = `SS-${Math.round(length)}x${Math.round(width)}-${Math.round(area)}`;
+        const dateLabel = new Date().toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+        $('report-meta').textContent = `${formatDim(length)} × ${formatDim(width)} ft · ${soil} · Drain ${drain}`;
+        $('risk-badge').className = `inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-semibold uppercase tracking-wide shrink-0 ${risk.classes}`;
+        $('risk-icon').textContent = risk.icon;
+        $('risk-label').textContent = risk.level;
+        $('risk-banner').className = `rounded-inner p-3 flex items-start gap-2.5 ${risk.classes}`;
+        $('risk-banner-icon').textContent = risk.bannerIcon;
+        $('risk-reason').textContent = risk.reason;
+
+        $('cost-main').textContent = formatINR(cost);
+        $('cost-range').textContent = `Range: ${formatINR(costLow)} – ${formatINR(costHigh)} (@ ${formatINR(rate)}/Brass)`;
+        $('metric-area').textContent = `${formatNum(area)} sq.ft`;
+        $('metric-loose').textContent = `${formatNum(loose)} cu.ft`;
+        $('metric-compacted').textContent = `${formatNum(compacted)} cu.ft`;
+        $('metric-fill').textContent = `${brass.toFixed(2)} Brass`;
+        $('metric-cum').textContent = `${cum.toFixed(2)} m³`;
+
+        $('advisory-list').innerHTML = bullets.map((b) => `
+          <li class="flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-primary dark:text-d-primary text-[18px] mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+            <span class="text-sm leading-relaxed">${b}</span>
+          </li>
+        `).join('');
+
+        $('ref-id').textContent = `REF: ${refId}`;
+        $('gen-date').textContent = dateLabel;
+
+        updateCrossSection(depth, soil, drain);
+
+        currentReport = { length, width, depth, rate, soil, drain, area, loose, compacted, brass, cum, cost, costLow, costHigh, risk, bullets, refId, dateLabel };
+        buildShareSummary();
+
+        if (scrollOnMobile && window.innerWidth < 1024) {
+          $('report-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          showToast('Readiness report updated');
+        }
+      }
+
+      $('survey-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        calculate(true);
+      });
+
+      $('reset-sample-btn').addEventListener('click', () => {
+        $('length-input').value = '60';
+        $('width-input').value = '40';
+        $('depth-input').value = '2.5';
+        $('rate-input').value = '4500';
+        $('soil-select').value = 'Black Cotton Soil';
+        $('drain-select').value = 'Within 200m';
+        calculate(true);
+      });
+
+      $('print-btn').addEventListener('click', () => window.print());
+
+      $('share-btn').addEventListener('click', async () => {
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: `SiteSense Report (${currentReport.refId})`, text: latestSummary });
+            return;
+          } catch (e) { /* fall through to clipboard */ }
+        }
+        try {
+          await navigator.clipboard.writeText(latestSummary);
+          showToast('Report summary copied to clipboard');
+        } catch (e) {
+          showToast('Unable to copy summary');
+        }
+      });
+
+      calculate(false);
+    })();
+  </script>
+</body>
+</html>

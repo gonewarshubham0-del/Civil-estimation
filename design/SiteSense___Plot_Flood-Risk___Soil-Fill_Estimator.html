@@ -1,0 +1,686 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SiteSense — Plot Flood-Risk &amp; Soil-Fill Estimator</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="116d5ee9cf4b649e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'light-primary': '#781F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9A3412',
+        'light-on-primary-container': '#FFBDA9',
+        'light-secondary': '#006A63',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#99EFE5',
+        'light-on-secondary-container': '#006F67',
+        'light-tertiary': '#004172',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005999',
+        'light-on-tertiary-container': '#ABCFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F6',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F6',
+        'light-surface-dim': '#DBDAD7',
+        'light-surface-bright': '#FBF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F0',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#EAE8E5',
+        'light-surface-container-highest': '#E4E2DF',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#FCDCD3',
+        'light-on-surface-variant': '#57423C',
+        'light-outline': '#8B716A',
+        'light-outline-variant': '#DEC0B7',
+        'light-inverse-surface': '#30312F',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#FFB59F',
+        'dark-primary': '#FFB59F',
+        'dark-on-primary': '#5F1600',
+        'dark-primary-container': '#9A3412',
+        'dark-on-primary-container': '#FFBDA9',
+        'dark-secondary': '#80D5CB',
+        'dark-on-secondary': '#003733',
+        'dark-secondary-container': '#007068',
+        'dark-on-secondary-container': '#9AF0E5',
+        'dark-tertiary': '#A0CAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#005999',
+        'dark-on-tertiary-container': '#ABCFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DF',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393938',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#292A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E4E2DF',
+        'dark-surface-variant': '#57423C',
+        'dark-on-surface-variant': '#DEC0B7',
+        'dark-outline': '#A68B83',
+        'dark-outline-variant': '#57423C',
+        'dark-inverse-surface': '#E4E2DF',
+        'dark-inverse-on-surface': '#30312F',
+        'dark-inverse-primary': '#A53C19',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF !important; }
+      .print-certificate { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col items-center pb-24">
+
+    <!-- Top App Header -->
+    <header class="w-full max-w-xl px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-md no-print">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">landscape</span>
+        </div>
+        <div class="flex flex-col">
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">SiteSense</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Plot Flood-Risk &amp; Soil-Fill Estimator</p>
+        </div>
+      </div>
+      <button id="api-settings-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Configure Gemini API Key" aria-expanded="false" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+      </button>
+    </header>
+
+    <main class="w-full max-w-xl px-page-margin flex flex-col gap-gutter-lg">
+
+      <!-- Progressive Disclosure: Optional Gemini API Key Drawer -->
+      <section id="api-settings-panel" hidden class="rounded-lg bg-light-surface-container-low p-gutter-lg flex flex-col gap-gutter-sm no-print">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Gemini AI Advisory Settings</span>
+          <span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">OPTIONAL</span>
+        </div>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Enter a Gemini API key to fetch live AI site checklists (falls back to built-in engineering rules if left blank).</span>
+          <input id="gemini-api-key" type="password" placeholder="AIzaSy..." autocomplete="off" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+        </label>
+      </section>
+
+      <!-- Broker White-Label Mode Toggle Card -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md no-print">
+        <label data-component-id="toggle-description" data-component-type="toggle" data-component-variant="with-description" class="flex items-center justify-between gap-gutter-md w-full cursor-pointer">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Broker White-Label Mode</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm" id="whitelabel-desc">Brand the top of the report with your real estate firm &amp; phone.</span>
+          </div>
+          <button id="whitelabel-toggle" type="button" role="switch" aria-checked="false" aria-describedby="whitelabel-desc" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-light-surface-container-highest transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span id="whitelabel-thumb" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-light-surface-container-lowest transition duration-state-change ease-state-change translate-x-0"></span>
+          </button>
+        </label>
+
+        <div id="whitelabel-fields" hidden class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-xs">
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Agency / Firm Name</span>
+            <input id="broker-firm" type="text" value="Deccan Infra &amp; Estates" placeholder="e.g. Sahyadri Realty" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </label>
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Phone Number</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined absolute left-gutter-md text-light-on-surface-variant text-title-md">call</span>
+              <input id="broker-phone" type="tel" inputmode="tel" value="+91 98230 41120" placeholder="+91 98XXX XXXXX" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low pl-10 pr-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <!-- Plot Survey Input Form Card -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md no-print">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Plot Survey Parameters</h2>
+          <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">FIELD INPUTS</span>
+        </header>
+
+        <form id="plot-form" class="flex flex-col gap-gutter-md">
+          <!-- Dimensions 2-col -->
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Length (ft)</span>
+              <input id="plot-length" type="number" min="1" step="0.5" value="60" required class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+            </label>
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Width (ft)</span>
+              <input id="plot-width" type="number" min="1" step="0.5" value="40" required class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+            </label>
+          </div>
+
+          <!-- Depth & Murum Rate 2-col -->
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Depth Below Road (ft)</span>
+              <input id="plot-depth" type="number" min="0" step="0.1" value="2.5" required class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+            </label>
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Murum Rate (₹/Brass)</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined absolute left-gutter-md text-light-on-surface-variant text-title-md">currency_rupee</span>
+                <input id="murum-rate" type="number" min="0" step="50" value="4500" required class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low pl-10 pr-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              </div>
+            </label>
+          </div>
+
+          <!-- Soil Type & Nearby Drain -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Existing Soil Type</span>
+              <select id="soil-type" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+                <option value="Black Cotton Soil" selected>Black Cotton Soil</option>
+                <option value="Red Laterite / Murum">Red Laterite / Murum</option>
+                <option value="Sandy / Alluvial Loam">Sandy / Alluvial Loam</option>
+                <option value="Rocky / Hard Strata">Rocky / Hard Strata</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Nearby Drain / Nala</span>
+              <select id="nearby-drain" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+                <option value="Within 50m">Within 50m</option>
+                <option value="Within 200m" selected>Within 200m</option>
+                <option value="None">None</option>
+              </select>
+            </label>
+          </div>
+
+          <button id="generate-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:scale-[0.99] transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">analytics</span>
+            <span data-design-text-token="label-lg">Generate Plot Readiness Report</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- Printable Plot Readiness Report & Certificate -->
+      <article id="report-section" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-lg print-certificate">
+        <!-- White-Label Agency Banner (shown when Broker White-Label Mode is ON) -->
+        <div id="whitelabel-banner" hidden class="rounded-md bg-light-surface-container-low px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-light-primary uppercase" data-design-text-token="label-sm">PREPARED BY</span>
+            <span id="banner-firm" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Deccan Infra &amp; Estates</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+            <span id="banner-phone" class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">+91 98230 41120</span>
+          </div>
+        </div>
+
+        <!-- Certificate Header -->
+        <header class="flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Plot Readiness Report</h2>
+            <p id="report-meta" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">60 × 40 ft · Black Cotton Soil · Drain Within 200m</p>
+          </div>
+          <span id="risk-badge" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm shrink-0">
+            <span id="risk-icon" class="material-symbols-outlined text-body-md" aria-hidden="true">warning</span>
+            <span id="risk-label" data-design-text-token="label-sm">HIGH RISK</span>
+          </span>
+        </header>
+
+        <!-- Flood-Risk Rationale Banner -->
+        <div id="risk-banner" class="rounded-md bg-light-error-container p-gutter-md flex items-start gap-gutter-sm">
+          <span id="risk-banner-icon" class="material-symbols-outlined text-title-md text-light-on-error-container shrink-0" aria-hidden="true">flood</span>
+          <p id="risk-reason" class="font-body text-body-md text-light-on-error-container text-pretty" data-design-text-token="body-md">
+            Plot sits 2.5 ft below road level (&gt; 2.0 ft threshold) with expansive Black Cotton Soil, creating severe waterlogging and sub-grade risk.
+          </p>
+        </div>
+
+        <!-- Estimated Earthwork Cost Hero Tile -->
+        <div class="rounded-md bg-light-surface-variant p-gutter-lg flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Estimated Earthwork Cost</span>
+            <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">±10% RANGE</span>
+          </div>
+          <p id="cost-main" class="font-mono text-display-lg-mobile text-light-primary tabular-nums" data-design-text-token="display-lg-mobile">₹3,10,500</p>
+          <p id="cost-range" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Range: ₹2,79,450 – ₹3,41,550 (@ ₹4,500/Brass)</p>
+        </div>
+
+        <!-- Engineering Metrics 2x2 Grid -->
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <div class="rounded-md bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Plot Area</span>
+            <span id="metric-area" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">2,400 sq.ft</span>
+          </div>
+          <div class="rounded-md bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Loose Volume</span>
+            <span id="metric-loose" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">6,000 cu.ft</span>
+          </div>
+          <div class="rounded-md bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Compacted (+15%)</span>
+            <span id="metric-compacted" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">6,900 cu.ft</span>
+          </div>
+          <div class="rounded-md bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Required Fill</span>
+            <span id="metric-fill" class="font-mono text-mono-md text-light-secondary tabular-nums" data-design-text-token="mono-md">69.00 Brass</span>
+            <span id="metric-cum" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">195.39 m³</span>
+          </div>
+        </div>
+
+        <!-- Gemini AI Advisory Section -->
+        <section class="rounded-md bg-light-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">auto_awesome</span>
+              <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Site Advisory &amp; Buyer Checklist</h3>
+            </div>
+            <span id="advisory-source" class="font-label text-label-sm text-light-secondary uppercase" data-design-text-token="label-sm">GEMINI AI</span>
+          </header>
+
+          <ul id="advisory-list" class="flex flex-col gap-gutter-sm">
+            <li class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">check_circle</span>
+              <span class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">Black Cotton Soil exhibits high shrink-swell behavior; budget for under-reamed piles or excavating footings to hard strata (minimum 1.5–2.0 m depth).</span>
+            </li>
+            <li class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">check_circle</span>
+              <span class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">Depth exceeds 2.0 ft below road level—construct a reinforced masonry or RCC retaining toe-wall along the perimeter before dumping murum.</span>
+            </li>
+            <li class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">check_circle</span>
+              <span class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">Verify natural storm-water outfall gradient toward the drain within 200m so monsoon runoff does not pond against your plinth.</span>
+            </li>
+            <li class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">check_circle</span>
+              <span class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">Compact imported murum in 150 mm (6-inch) watered layers using a vibratory roller; never dump full 2.5 ft depth in a single lift.</span>
+            </li>
+          </ul>
+        </section>
+
+      </article>
+    </main>
+
+    <!-- Sticky Bottom Certificate Action Bar -->
+    <div class="fixed bottom-0 inset-x-0 z-20 bg-light-surface-container-lowest/95 border-t border-light-outline-variant px-page-margin py-gutter-md flex justify-center no-print">
+      <div class="w-full max-w-xl">
+        <button id="print-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-light-secondary text-light-on-secondary font-label text-label-lg hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary focus-visible:ring-offset-2 active:scale-[0.99] transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">print</span>
+          <span data-design-text-token="label-lg">Print / Save PDF Certificate</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('plot-form');
+      const lengthInput = document.getElementById('plot-length');
+      const widthInput = document.getElementById('plot-width');
+      const depthInput = document.getElementById('plot-depth');
+      const rateInput = document.getElementById('murum-rate');
+      const soilSelect = document.getElementById('soil-type');
+      const drainSelect = document.getElementById('nearby-drain');
+
+      const apiToggleBtn = document.getElementById('api-settings-toggle');
+      const apiPanel = document.getElementById('api-settings-panel');
+      const apiKeyInput = document.getElementById('gemini-api-key');
+
+      const wlToggle = document.getElementById('whitelabel-toggle');
+      const wlThumb = document.getElementById('whitelabel-thumb');
+      const wlFields = document.getElementById('whitelabel-fields');
+      const wlBanner = document.getElementById('whitelabel-banner');
+      const brokerFirmInput = document.getElementById('broker-firm');
+      const brokerPhoneInput = document.getElementById('broker-phone');
+      const bannerFirm = document.getElementById('banner-firm');
+      const bannerPhone = document.getElementById('banner-phone');
+
+      const reportMeta = document.getElementById('report-meta');
+      const riskBadge = document.getElementById('risk-badge');
+      const riskIcon = document.getElementById('risk-icon');
+      const riskLabel = document.getElementById('risk-label');
+      const riskBanner = document.getElementById('risk-banner');
+      const riskBannerIcon = document.getElementById('risk-banner-icon');
+      const riskReason = document.getElementById('risk-reason');
+
+      const costMain = document.getElementById('cost-main');
+      const costRange = document.getElementById('cost-range');
+      const metricArea = document.getElementById('metric-area');
+      const metricLoose = document.getElementById('metric-loose');
+      const metricCompacted = document.getElementById('metric-compacted');
+      const metricFill = document.getElementById('metric-fill');
+      const metricCum = document.getElementById('metric-cum');
+
+      const advisoryList = document.getElementById('advisory-list');
+      const advisorySource = document.getElementById('advisory-source');
+      const printBtn = document.getElementById('print-btn');
+
+      const formatINR = (num) => '₹' + Math.round(num).toLocaleString('en-IN');
+
+      // Toggle API settings drawer
+      apiToggleBtn.addEventListener('click', () => {
+        const expanded = apiToggleBtn.getAttribute('aria-expanded') === 'true';
+        apiToggleBtn.setAttribute('aria-expanded', String(!expanded));
+        apiPanel.hidden = expanded;
+      });
+
+      // Toggle Broker White-Label Mode
+      function syncWhiteLabel() {
+        const isOn = wlToggle.getAttribute('aria-checked') === 'true';
+        wlFields.hidden = !isOn;
+        wlBanner.hidden = !isOn;
+        if (isOn) {
+          wlToggle.classList.remove('bg-light-surface-container-highest');
+          wlToggle.classList.add('bg-light-primary');
+          wlThumb.classList.remove('translate-x-0', 'bg-light-surface-container-lowest');
+          wlThumb.classList.add('translate-x-5', 'bg-light-on-primary');
+        } else {
+          wlToggle.classList.add('bg-light-surface-container-highest');
+          wlToggle.classList.remove('bg-light-primary');
+          wlThumb.classList.add('translate-x-0', 'bg-light-surface-container-lowest');
+          wlThumb.classList.remove('translate-x-5', 'bg-light-on-primary');
+        }
+        bannerFirm.textContent = brokerFirmInput.value.trim() || 'Authorized Real Estate Partner';
+        bannerPhone.textContent = brokerPhoneInput.value.trim() || 'Contact on file';
+      }
+
+      wlToggle.addEventListener('click', () => {
+        const current = wlToggle.getAttribute('aria-checked') === 'true';
+        wlToggle.setAttribute('aria-checked', String(!current));
+        syncWhiteLabel();
+      });
+
+      brokerFirmInput.addEventListener('input', syncWhiteLabel);
+      brokerPhoneInput.addEventListener('input', syncWhiteLabel);
+
+      // Flood-Risk Logic (exact rules from specification)
+      function evaluateFloodRisk(depth, drain, soil) {
+        const isHigh =
+          depth > 2.0 ||
+          (depth >= 1.0 && drain === 'None') ||
+          (soil === 'Black Cotton Soil' && depth >= 1.0);
+
+        if (isHigh) {
+          const reasons = [];
+          if (depth > 2.0) reasons.push(`depth (${depth.toFixed(1)} ft) exceeds 2.0 ft below road level`);
+          if (depth >= 1.0 && drain === 'None') reasons.push('no nearby storm drain is available');
+          if (soil === 'Black Cotton Soil' && depth >= 1.0) reasons.push('expansive Black Cotton Soil retains moisture');
+          return {
+            level: 'HIGH RISK',
+            badgeClasses: 'bg-light-error-container text-light-on-error-container',
+            bannerClasses: 'bg-light-error-container text-light-on-error-container',
+            icon: 'warning',
+            bannerIcon: 'flood',
+            reason: `High flood & sub-grade risk: ${reasons.join(' and ')}.`
+          };
+        }
+
+        if (depth < 0.5 && drain === 'Within 50m') {
+          return {
+            level: 'LOW RISK',
+            badgeClasses: 'bg-success-container text-on-success-container',
+            bannerClasses: 'bg-success-container text-on-success-container',
+            icon: 'verified_user',
+            bannerIcon: 'water_drop',
+            reason: `Low flood risk: plot is near road grade (${depth.toFixed(1)} ft < 0.5 ft) with storm drainage within 50m.`
+          };
+        }
+
+        if (depth >= 0.5 && depth <= 2.0 && drain === 'Within 200m') {
+          return {
+            level: 'MEDIUM RISK',
+            badgeClasses: 'bg-warning-container text-on-warning-container',
+            bannerClasses: 'bg-warning-container text-on-warning-container',
+            icon: 'info',
+            bannerIcon: 'water',
+            reason: `Moderate flood risk: plot sits ${depth.toFixed(1)} ft below road level (0.5–2.0 ft) with drain outfall within 200m.`
+          };
+        }
+
+        return {
+          level: 'MEDIUM RISK',
+          badgeClasses: 'bg-warning-container text-on-warning-container',
+          bannerClasses: 'bg-warning-container text-on-warning-container',
+          icon: 'info',
+          bannerIcon: 'water',
+          reason: `Moderate flood risk: verify local road-crown slope and storm-water outfall before raising plinth level.`
+        };
+      }
+
+      // Built-in civil engineering fallback advisory (4 concise bullets)
+      function buildLocalAdvisory(soil, depth, drain, brass) {
+        const bullets = [];
+
+        if (soil === 'Black Cotton Soil') {
+          bullets.push('Black Cotton Soil exhibits high shrink-swell behavior; budget for under-reamed piles or excavating footings to hard strata (minimum 1.5–2.0 m depth).');
+        } else if (soil === 'Red Laterite / Murum') {
+          bullets.push('Red Laterite / Murum provides good natural bearing capacity; strip organic topsoil before placing compacted fill.');
+        } else if (soil === 'Sandy / Alluvial Loam') {
+          bullets.push('Sandy / Alluvial Loam is prone to lateral washout during heavy rain; provide perimeter edge-curbing and verify SBC via soil test.');
+        } else {
+          bullets.push('Rocky / Hard Strata offers high bearing strength; check for perched water pockets and plan rock-anchoring if blasting is restricted.');
+        }
+
+        if (depth > 2.0) {
+          bullets.push(`Depth (${depth.toFixed(1)} ft) exceeds 2.0 ft below road level—construct a reinforced masonry or RCC retaining toe-wall along the perimeter before dumping murum.`);
+        } else if (depth >= 1.0) {
+          bullets.push(`At ${depth.toFixed(1)} ft below road level, raise plinth at least 1.5 ft above finished road crown to prevent monsoon backflow.`);
+        } else {
+          bullets.push(`Minimal fill depth (${depth.toFixed(1)} ft) keeps earthwork economical; maintain a 1:50 surface slope toward the road side.`);
+        }
+
+        if (drain === 'None') {
+          bullets.push('No nearby drain reported—budget for an on-site soak pit, French drain, and rainwater harvesting trench to manage runoff.');
+        } else {
+          bullets.push(`Verify natural storm-water outfall gradient toward the drain (${drain}) so monsoon runoff does not pond against your plinth.`);
+        }
+
+        bullets.push(`Order ${brass.toFixed(2)} Brass of clean murum and compact in 150 mm (6-inch) watered layers using a vibratory roller for uniform settlement.`);
+        return bullets;
+      }
+
+      function renderBullets(bullets, sourceLabel) {
+        advisorySource.textContent = sourceLabel;
+        advisoryList.innerHTML = bullets
+          .slice(0, 4)
+          .map((text) => `
+            <li class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">check_circle</span>
+              <span class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">${text}</span>
+            </li>
+          `)
+          .join('');
+      }
+
+      async function fetchGeminiAdvisory(soil, depth, drain, brass, riskLevel) {
+        const key = apiKeyInput.value.trim();
+        if (!key) {
+          renderBullets(buildLocalAdvisory(soil, depth, drain, brass), 'GEMINI AI (OFFLINE MODEL)');
+          return;
+        }
+
+        advisorySource.textContent = 'GENERATING...';
+        const prompt = `You are a civil site engineer in India. Give exactly 4 concise, practical bullet points (no markdown asterisks, one sentence each) for a 'Site Advisory & Buyer Checklist' for a plot with: Soil=${soil}, Depth below road=${depth} ft, Nearby drain=${drain}, Required murum fill=${brass.toFixed(2)} Brass, Flood Risk=${riskLevel}. Cover soil foundation/swelling, retaining wall if depth > 2 ft, drainage slope, and compaction.`;
+
+        try {
+          const res = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`,
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+            }
+          );
+          if (!res.ok) throw new Error('API error');
+          const data = await res.json();
+          const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          const lines = raw
+            .split('\n')
+            .map((l) => l.replace(/^[\s•\-*\d.]+/, '').trim())
+            .filter(Boolean)
+            .slice(0, 4);
+          if (lines.length >= 3) {
+            renderBullets(lines, 'GEMINI AI (LIVE)');
+          } else {
+            throw new Error('Insufficient bullets');
+          }
+        } catch (err) {
+          renderBullets(buildLocalAdvisory(soil, depth, drain, brass), 'GEMINI AI (FALLBACK)');
+        }
+      }
+
+      function calculateAndRender(triggerAI) {
+        const length = Math.max(0, parseFloat(lengthInput.value) || 0);
+        const width = Math.max(0, parseFloat(widthInput.value) || 0);
+        const depth = Math.max(0, parseFloat(depthInput.value) || 0);
+        const rate = Math.max(0, parseFloat(rateInput.value) || 0);
+        const soil = soilSelect.value;
+        const drain = drainSelect.value;
+
+        // 1. Plot Area (sq.ft)
+        const area = length * width;
+        // 2. Loose Volume (cu.ft)
+        const looseVol = area * depth;
+        // 3. Compacted Volume with 15% Shrinkage Allowance (cu.ft)
+        const compactedVol = looseVol * 1.15;
+        // 4. Required Fill in Brass & Cubic Meters
+        const brass = Math.round((compactedVol / 100) * 100) / 100;
+        const cubicMeters = compactedVol * 0.0283168;
+        // 5. Estimated Earthwork Cost (₹) + ±10% range
+        const cost = brass * rate;
+        const costLow = cost * 0.9;
+        const costHigh = cost * 1.1;
+
+        // Update UI metrics
+        reportMeta.textContent = `${length} × ${width} ft · ${soil} · Drain ${drain}`;
+        metricArea.textContent = `${area.toLocaleString('en-IN')} sq.ft`;
+        metricLoose.textContent = `${Math.round(looseVol).toLocaleString('en-IN')} cu.ft`;
+        metricCompacted.textContent = `${Math.round(compactedVol).toLocaleString('en-IN')} cu.ft`;
+        metricFill.textContent = `${brass.toFixed(2)} Brass`;
+        metricCum.textContent = `${cubicMeters.toFixed(2)} m³`;
+
+        costMain.textContent = formatINR(cost);
+        costRange.textContent = `Range: ${formatINR(costLow)} – ${formatINR(costHigh)} (@ ${formatINR(rate)}/Brass)`;
+
+        // 6. Flood-Risk Logic
+        const risk = evaluateFloodRisk(depth, drain, soil);
+        riskBadge.className = `inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full font-label text-label-sm shrink-0 ${risk.badgeClasses}`;
+        riskIcon.textContent = risk.icon;
+        riskLabel.textContent = risk.level;
+
+        riskBanner.className = `rounded-md p-gutter-md flex items-start gap-gutter-sm ${risk.bannerClasses}`;
+        riskBannerIcon.textContent = risk.bannerIcon;
+        riskReason.textContent = risk.reason;
+
+        // 7. Gemini AI Advisory
+        if (triggerAI) {
+          fetchGeminiAdvisory(soil, depth, drain, brass, risk.level);
+        } else {
+          renderBullets(buildLocalAdvisory(soil, depth, drain, brass), 'GEMINI AI');
+        }
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        calculateAndRender(true);
+      });
+
+      printBtn.addEventListener('click', () => {
+        window.print();
+      });
+
+      // Initial render
+      calculateAndRender(false);
+    })();
+  </script>
+
+
+</body></html>

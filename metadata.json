@@ -1,0 +1,6 @@
+{
+  "name": "SiteSense",
+  "description": "Plot flood-risk analyzer, murum soil-fill estimator, and printable site readiness certificate generator with live AI checklists and broker white-label branding.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,84 @@
+<resources>
+    <string name="app_name">SiteSense</string>
+    <string name="app_subtitle">Plot Flood-Risk &amp; Soil-Fill Estimator</string>
+
+    <!-- Header & Drawer -->
+    <string name="cd_app_logo">SiteSense Logo</string>
+    <string name="cd_settings_toggle">Display and Advisory Settings</string>
+    <string name="settings_title">Display &amp; Advisory Settings</string>
+    <string name="settings_badge_local">OFFLINE RULES</string>
+    <string name="settings_theme_label">Appearance</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_system">System</string>
+    <string name="settings_ai_notice_title">AI Advisory Status</string>
+    <string name="settings_ai_notice_body">Live Gemini AI checklists require Firebase AI Logic. Built-in civil engineering rules are active so every calculation works instantly offline.</string>
+    <string name="action_reset_sample">Reset Sample Plot (60 × 40 ft)</string>
+
+    <!-- Broker White-Label Mode -->
+    <string name="whitelabel_title">Broker White-Label Mode</string>
+    <string name="whitelabel_description">Brand the top of the report with your real estate firm &amp; phone.</string>
+    <string name="label_agency_name">Agency / Firm Name</string>
+    <string name="placeholder_agency_name">e.g. Sahyadri Realty</string>
+    <string name="default_agency_name">Deccan Infra &amp; Estates</string>
+    <string name="label_phone_number">Phone Number</string>
+    <string name="placeholder_phone_number">+91 98XXX XXXXX</string>
+    <string name="default_phone_number">+91 98230 41120</string>
+    <string name="whitelabel_prepared_by">PREPARED BY</string>
+    <string name="whitelabel_fallback_firm">Authorized Real Estate Partner</string>
+    <string name="whitelabel_fallback_phone">Contact on file</string>
+
+    <!-- Plot Survey Form -->
+    <string name="form_title">Plot Survey Parameters</string>
+    <string name="form_badge">FIELD INPUTS</string>
+    <string name="label_length">Length (ft)</string>
+    <string name="label_width">Width (ft)</string>
+    <string name="label_depth">Depth Below Road (ft)</string>
+    <string name="label_murum_rate">Murum Rate (₹/Brass)</string>
+    <string name="label_soil_type">Existing Soil Type</string>
+    <string name="label_nearby_drain">Nearby Drain / Nala</string>
+    <string name="action_generate_report">Generate Plot Readiness Report</string>
+    <string name="error_positive_dimension">Enter a value &gt; 0</string>
+    <string name="error_non_negative">Enter 0 or more</string>
+
+    <!-- Soil Types -->
+    <string name="soil_black_cotton">Black Cotton Soil</string>
+    <string name="soil_red_laterite">Red Laterite / Murum</string>
+    <string name="soil_sandy_loam">Sandy / Alluvial Loam</string>
+    <string name="soil_rocky">Rocky / Hard Strata</string>
+
+    <!-- Drain Options -->
+    <string name="drain_50m">Within 50m</string>
+    <string name="drain_200m">Within 200m</string>
+    <string name="drain_none">None</string>
+
+    <!-- Report Section -->
+    <string name="report_title">Plot Readiness Report</string>
+    <string name="risk_high">HIGH RISK</string>
+    <string name="risk_medium">MEDIUM RISK</string>
+    <string name="risk_low">LOW RISK</string>
+    <string name="diagram_title">ELEVATION CROSS-SECTION</string>
+    <string name="diagram_unit_note">Not to scale</string>
+    <string name="cost_label">ESTIMATED EARTHWORK COST</string>
+    <string name="cost_range_badge">±10% RANGE</string>
+    <string name="metric_plot_area">PLOT AREA</string>
+    <string name="metric_loose_volume">LOOSE VOLUME</string>
+    <string name="metric_compacted_volume">COMPACTED (+15%)</string>
+    <string name="metric_required_fill">REQUIRED FILL</string>
+
+    <!-- Advisory Section -->
+    <string name="advisory_title">Site Advisory &amp; Buyer Checklist</string>
+    <string name="advisory_source_sample">SAMPLE RULES</string>
+    <string name="advisory_firebase_notice">Built-in civil engineering checklist shown. Live Gemini AI insights require Firebase.</string>
+
+    <!-- Report Footer -->
+    <string name="report_disclaimer">Preliminary engineering estimate for planning purposes. Verify safe bearing capacity (SBC) and HFL with a licensed geotechnical engineer before construction.</string>
+
+    <!-- Bottom Action Bar -->
+    <string name="action_print_pdf">Print / Save PDF Certificate</string>
+    <string name="cd_share_report">Share text summary</string>
+    <string name="share_chooser_title">Share Plot Readiness Report</string>
+    <string name="print_error_unavailable">Printing service is unavailable on this device.</string>
+    <string name="print_job_name">SiteSense Plot Readiness Certificate</string>
+    <string name="report_updated_snackbar">Readiness report updated</string>
+</resources>
